@@ -3,6 +3,8 @@ import { locales, defaultLocale } from '@/i18n/config';
 import { getAllProjects } from '@/lib/projects/loader';
 import { SITE_URL } from '@/lib/seo/constants';
 
+export const dynamic = 'force-static';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getAllProjects(defaultLocale);
 

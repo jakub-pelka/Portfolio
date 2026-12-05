@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jakub Pełka</title>
+  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="pl" href="https://www.jakubpelka.me/pl">
+  <link rel="alternate" hreflang="en" href="https://www.jakubpelka.me/en">
+  <link rel="alternate" hreflang="x-default" href="https://www.jakubpelka.me/pl">
+  <script>
+    // Replaces proxy.ts: pick the language from the browser, Polish by default.
+    (function () {
+      var supported = ['pl', 'en'];
+      var langs = navigator.languages || [navigator.language || ''];
+      var target = 'pl';
+      for (var i = 0; i < langs.length; i++) {
+        var primary = String(langs[i]).toLowerCase().split('-')[0];
+        if (supported.indexOf(primary) !== -1) { target = primary; break; }
+      }
+      location.replace('/' + target + location.search + location.hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/pl"></noscript>
+  <style>html{background:#0b0f0e}</style>
+</head>
+<body></body>
+</html>
