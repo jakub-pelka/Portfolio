@@ -1,0 +1,3 @@
+# Old links without a language prefix (handled by proxy.ts before the static export).
+/projects/* /pl/projects/:splat 302
+/playground /pl/playground 302

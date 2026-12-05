@@ -1,27 +1,14 @@
 import type { NextConfig } from "next";
 
-// Wersja minimalna CSP: bez script-src (inline script w layoucie, skrypty Next, wasm Rapier),
-// tylko dyrektywy, które nie wpływają na działanie strony.
-const csp = [
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "form-action 'self'",
-].join("; ");
-
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-  { key: "Content-Security-Policy", value: csp },
-];
-
+// Static export for Cloudflare. Security headers (CSP, HSTS, etc.) live in
+// public/_headers, because `headers()` does not work with `output: "export"`.
+// The redirect from "/" to a language version lives in public/index.html.
 const nextConfig: NextConfig = {
+  output: "export",
   poweredByHeader: false,
-  async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+  images: {
+    // No image optimization server on a static host: serve files as they are.
+    unoptimized: true,
   },
 };
 

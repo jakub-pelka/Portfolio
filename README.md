@@ -2,7 +2,7 @@
 
 Personal bilingual (PL / EN) portfolio website featuring a single-page overview and detailed project case studies.
 
-Live: [https://www.jakubpelka.me](https://www.jakubpelka.me)
+Live: [https://jakubpelka.me](https://jakubpelka.me)
 
 ## Tech Stack
 
