@@ -1,3 +1,6 @@
 # Old links without a language prefix (handled by proxy.ts before the static export).
-/projects/* /pl/projects/:splat 302
+# `:slug` matches one path segment only, so project images at
+# /projects/<slug>/<file> are served as files and not redirected.
+/projects/:slug /pl/projects/:slug 302
+/projects/:slug/ /pl/projects/:slug 302
 /playground /pl/playground 302
