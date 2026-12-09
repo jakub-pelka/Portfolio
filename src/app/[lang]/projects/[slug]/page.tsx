@@ -91,7 +91,6 @@ export default async function ProjectPage({
   let project: Awaited<ReturnType<typeof getProject>>;
   let allProjects: Awaited<ReturnType<typeof getAllProjects>>;
   let dict: Awaited<ReturnType<typeof getDictionary>>;
-  let projectComponents: Record<string, unknown> = {};
   try {
     // 1. Zaciągnij projekt (z nowym konfigiem i frontmatterem)
     [project, allProjects, dict] = await Promise.all([
@@ -99,13 +98,6 @@ export default async function ProjectPage({
       getAllProjects(lang),
       getDictionary(lang),
     ]);
-
-    // 2. Pobierz ewentualne komponenty per projekt
-    try {
-      projectComponents = await import(`@/../content/projects/${slug}/components/index.ts`);
-    } catch {
-      // Brak per-projekt komponentów — ok
-    }
   } catch (error) {
     console.error('Error loading project:', error);
     notFound();
@@ -118,7 +110,7 @@ export default async function ProjectPage({
     OutcomeBanner: (props: any) => <OutcomeBanner {...props} label={labels.outcome_label} />,
     ProcessCard: (props: any) => <ProcessCard {...props} typeLabels={labels.process_types} />,
   };
-  const mergedComponents = { ...globalMdxComponents, ...localized, ...projectComponents };
+  const mergedComponents = { ...globalMdxComponents, ...localized };
 
   // Pozycja w kolejności (meta.order), sąsiedzi do nawigacji dolnej
   const index = allProjects.findIndex((p) => p.meta.slug === slug);

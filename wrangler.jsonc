@@ -1,0 +1,9 @@
+// Cloudflare Workers config: the site is plain static files from `next build` (out/).
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
